@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contesting Digital Nationalism on Weibo | Interactive Data Story</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot"></span>
+        <span>Contesting Digital Nationalism on Weibo</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#motivation">Motivation</a>
+        <a href="#method">Methodology</a>
+        <a href="#frames">Frames &amp; Axes</a>
+        <a href="#polarization">3D Polarization</a>
+        <a href="#temporal">Temporal Dynamics</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO / MOTIVATION -->
+    <section id="motivation" class="hero">
+      <div class="container">
+        <span class="kicker">Interactive Data Story · Live Demo</span>
+        <h1>From Mourning to Backlash:<br />Asymmetric Framing Polarization in the 2024 Nongfu Spring Controversy</h1>
+        <p class="lead">
+          While everyday nationalism in Chinese cyberspace has been widely studied, how dissenting voices articulate <strong>counter-discourses</strong> and contest nationalist campaigns remains underexplored. Analyzing <strong>41,867 event-relevant Sina Weibo posts</strong> through LLM-assisted stance classification and an inductive <strong>LLooM × ANTMN</strong> framing pipeline, we uncover sharp structural asymmetry and sequential radicalization between opposing camps.
+        </p>
+        <div class="hero-meta">
+          Team Heartsteel (Haochuan Liu, Heheng Hu, Lihong Luo, Zichen Wang) · The Chinese University of Hong Kong, Shenzhen · CSS5230
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-num">41,867</div>
+            <div class="kpi-label">Event-Relevant Weibo Posts</div>
+            <div class="kpi-sub">Screened from 125,913 raw posts via fine-tuned LLM &amp; retweet-chain removal</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num" style="color: var(--s1);">3 + 1</div>
+            <div class="kpi-label">Anti-Nongfu Frame Structure</div>
+            <div class="kpi-sub">Three balanced frames + one standalone "pro-Japan" accusation track</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num" style="color: var(--s3);">84.2%</div>
+            <div class="kpi-label">Counter-Discourse Meta-Debate</div>
+            <div class="kpi-sub">Only 15.8% invokes consumer choice; the vast majority targets irrationality &amp; populism</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-num">3% → 65.5%</div>
+            <div class="kpi-label">Polarized Camps Share Surge</div>
+            <div class="kpi-sub">Combined Stance 1 + 3 share overtook mourning as backlash triggered counter-mobilization</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- METHOD PIPELINE -->
+    <section id="method">
+      <div class="container">
+        <span class="kicker">01 · Computational Pipeline</span>
+        <h2>From Raw Weibo Posts to Inductive Discursive Frames</h2>
+        <p class="lead">
+          Hover or click any stage below to preview its methodological design. <strong>Click again (or press "Inspect Charts &amp; Tables")</strong> to open a dedicated detail view with screening funnels, benchmark tables, and pipeline specifications.
+        </p>
+
+        <div class="pipeline-wrap">
+          <div class="pipeline-track" id="pipeline-track">
+            <div class="pipe-node active" data-step="0">
+              <div>
+                <span class="pipe-step">STAGE 01</span>
+                <h4>Weibo Crawling &amp; Screening</h4>
+                <p>Collected 125,913 posts via 6 entity terms; fine-tuned Qwen3.5-9B on 6,195 audited posts to filter off-topic noise.</p>
+              </div>
+              <div class="pipe-cta">Hover to preview · Click for details →</div>
+              <span class="pipe-arrow">→</span>
+            </div>
+
+            <div class="pipe-node" data-step="1">
+              <div>
+                <span class="pipe-step">STAGE 02</span>
+                <h4>Four-Class Stance Classification</h4>
+                <p>Removed nested retweet chains (41,867 posts); benchmarked RoBERTa, Qwen3.5-9B LoRA, and DeepSeek 39-shot.</p>
+              </div>
+              <div class="pipe-cta">Hover to preview · Click for details →</div>
+              <span class="pipe-arrow">→</span>
+            </div>
+
+            <div class="pipe-node" data-step="2">
+              <div>
+                <span class="pipe-step">STAGE 03</span>
+                <h4>LLooM × ANTMN Frame Induction</h4>
+                <p>Replaced lexical topic models with LLM concept induction (38 concepts) and positive-Phi network clustering.</p>
+              </div>
+              <div class="pipe-cta">Hover to preview · Click for details →</div>
+              <span class="pipe-arrow">→</span>
+            </div>
+
+            <div class="pipe-node" data-step="3">
+              <div>
+                <span class="pipe-step">STAGE 04</span>
+                <h4>Polarization &amp; Temporal Analysis</h4>
+                <p>Mapped frames onto Brüggemann &amp; Meyer's (2023) 3 dimensions and tracked daily radicalization trajectories.</p>
+              </div>
+              <div class="pipe-cta">Hover to preview · Click for details →</div>
+            </div>
+          </div>
+
+          <div class="pipe-preview" id="pipe-preview">
+            <div class="pipe-preview-text">
+              <h4 id="preview-title">STAGE 01 · Weibo Crawling &amp; Event-Relevance Screening</h4>
+              <p id="preview-desc"></p>
+            </div>
+            <button class="btn-primary" id="open-step-modal">Inspect Charts &amp; Tables →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS PART 1: STANCE & FRAMING EXPLORER -->
+    <section id="frames">
+      <div class="container">
+        <span class="kicker">02 · Meaning Axes → Frame Packages</span>
+        <h2>What Are Opposing Camps Saying? From Meaning Axes to Frame Packages</h2>
+        <p class="lead">
+          Select a stance below to follow our inductive progression in two clear steps: first inspect the <strong>Meaning Axes &amp; LLooM concepts</strong> (what arguments appear), then see how they assemble into <strong>collective Frame Packages</strong> via co-occurrence clustering.
+        </p>
+
+        <div class="segmented" id="stance-switcher">
+          <button class="seg-btn active-s1" data-stance="s1">Anti-Nongfu Camp (Stance 1 · N = 10,487)</button>
+          <button class="seg-btn" data-stance="s3">Pro-Nongfu / Counter-Discourse (Stance 3 · N = 9,366)</button>
+        </div>
+
+        <!-- STEP A: MEANING AXES FIRST -->
+        <div class="substep-header">
+          <h3>Step A · Meaning Axes &amp; Induced LLooM Concepts</h3>
+          <span class="substep-tag">Click any concept to read its definition &amp; real Weibo example</span>
+        </div>
+        <div class="axes-grid" id="axes-column"></div>
+        <div class="concept-spotlight" id="concept-detail-box"></div>
+
+        <!-- STEP B: FRAME PACKAGES SECOND -->
+        <div class="substep-header" style="margin-top: 40px;">
+          <h3 id="frames-heading">Step B · Emergent Frame Packages Inside This Stance</h3>
+          <span class="substep-tag">Click any frame card to highlight its cluster in the network</span>
+        </div>
+
+        <div class="weight-bar-wrap" id="weight-bar-wrap"></div>
+
+        <div class="frames-layout">
+          <div class="frame-list" id="frame-strip"></div>
+
+          <div class="network-panel">
+            <div class="network-header">
+              <h3 id="net-title" style="margin:0; font-size:16px;">ANTMN Co-Occurrence Network (Positive Φ)</h3>
+              <label style="font-size:12px; color:var(--ink-secondary); cursor:pointer;">
+                <input type="checkbox" id="toggle-neg-edges" /> Show negative ties
+              </label>
+            </div>
+            <div class="network-legend" id="net-legend"></div>
+            <svg id="network-svg" viewBox="0 0 520 360"></svg>
+            <div id="frame-net-note" style="margin-top:8px; font-size:12px; color:var(--ink-muted);"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS PART 2: 3D POLARIZATION -->
+    <section id="polarization">
+      <div class="container">
+        <span class="kicker">03 · Ideological Discursive Polarization</span>
+        <h2>Talking Past Each Other: Three Dimensions of Asymmetric Polarization</h2>
+        <p class="lead">
+          Mapping our inductive frames onto <strong>Brüggemann &amp; Meyer's (2023)</strong> three-dimensional framework reveals that the controversy did not unfold as a symmetrical factual debate over Nongfu Spring, but as a cross-level clash.
+        </p>
+
+        <div class="pol-grid">
+          <div class="pol-card">
+            <span class="pol-dim-tag">Dimension 01 · Problem Definitions</span>
+            <h3>What Is "At Issue"?</h3>
+            <div class="pol-side s1">
+              <strong>Anti-Nongfu (Corporate &amp; National):</strong><br />
+              Defines the controversy around an ungrateful corporate betrayer, foreign-linked capital, and alleged "pro-Japan" symbols.
+            </div>
+            <div class="pol-side s3">
+              <strong>Pro-Nongfu (Public Sphere &amp; Choice):</strong><br />
+              Sidesteps corporate fact-checking; devotes 84.2% of semantic weight to boycotters' irrationality and populist cyberbullying, and 15.8% to private consumer choice.
+            </div>
+            <div class="pol-takeaway">Takeaway: Cross-level asymmetry ("talking past each other")</div>
+          </div>
+
+          <div class="pol-card">
+            <span class="pol-dim-tag">Dimension 02 · Epistemic Assumptions</span>
+            <h3>Whose Voice Is Authentic?</h3>
+            <div class="pol-side s1">
+              <strong>Anti-Nongfu (Bought-Off Media):</strong><br />
+              Treats citizenship, packaging, and water claims as settled truths while dismissing supportive media and KOLs as biased, paid defenders silencing criticism.
+            </div>
+            <div class="pol-side s3">
+              <strong>Pro-Nongfu (Manufactured Outrage):</strong><br />
+              Undermines the boycott by portraying participants as blind herd followers and attributing the wave to traffic-seeking self-media and paid trolls.
+            </div>
+            <div class="pol-takeaway">Takeaway: Symmetric "mutual hoax discourse"</div>
+          </div>
+
+          <div class="pol-card">
+            <span class="pol-dim-tag">Dimension 03 · Evaluative Statements</span>
+            <h3>Who Is to Blame &amp; What Should Be Done?</h3>
+            <div class="pol-side s1">
+              <strong>Anti-Nongfu (Collective Market Action):</strong><br />
+              Blames corporate elites and complicit media; prescribes a clear collective action—<strong>boycott Nongfu Spring and switch to Wahaha</strong> (33.9% weight).
+            </div>
+            <div class="pol-side s3">
+              <strong>Pro-Nongfu (De-Mobilization &amp; Warning):</strong><br />
+              Blames conformist netizens and backstage manipulators; warns against harm to private enterprise, but offers no collective campaign beyond individual choice.
+            </div>
+            <div class="pol-takeaway">Takeaway: Opposite blame attribution &amp; lopsided mobilization</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS PART 3: INTERACTIVE TIME SERIES (4 FOCUSED VIEWS) -->
+    <section id="temporal">
+      <div class="container">
+        <span class="kicker">04 · Temporal Evolution &amp; Radicalization</span>
+        <h2>How Discourse Polarized and Radicalized Over Time</h2>
+        <p class="lead">
+          Tracing daily Weibo activity from Feb 25 to Mar 18 reveals a four-step dynamic: <strong>mourning evolved into corporate attacks</strong>, attacks provoked counter-mobilization so <strong>polarized camps overtook mourning</strong>, and both sides <strong>radicalized internally</strong>.
+        </p>
+
+        <div class="segmented" id="ts-tabs">
+          <button class="seg-btn active-default" data-chart="c1">1. Mourning → Attack</button>
+          <button class="seg-btn" data-chart="c2">2. Polarized Takeover (S1+S3 vs S2)</button>
+          <button class="seg-btn" data-chart="c3">3. Anti-Nongfu Attack Volume</button>
+          <button class="seg-btn" data-chart="c4">4. Counter-Discourse Volume</button>
+        </div>
+
+        <div class="chart-shell">
+          <div class="chart-top">
+            <div>
+              <h3 id="ts-title" style="margin:0 0 4px 0;"></h3>
+              <div id="ts-subtitle" style="font-size:13.5px; color:var(--ink-muted);"></div>
+            </div>
+            <span class="chart-hint">Click any line or legend pill to highlight it in color</span>
+          </div>
+
+          <div class="series-controls" id="series-controls"></div>
+
+          <div id="ts-chart-container">
+            <svg id="ts-svg"></svg>
+            <div class="ts-tooltip" id="ts-tooltip"></div>
+          </div>
+
+          <div class="chart-insight-bar" id="ts-insight"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Contesting Digital Nationalism on Weibo · Team Heartsteel (Group 13) · Powered by D3.js &amp; Verified Weibo Corpus (N = 41,867)
+    </div>
+  </footer>
+
+  <!-- MODAL FOR METHOD STEP DETAILS -->
+  <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true">
+    <div class="modal-page" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modal-close" title="Close">×</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
